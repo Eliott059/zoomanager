@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zmanager | {{soigneur.Nom}} {{ soigneur.Prenom}} 🐵</title>
+    <link rel ="stylesheet" href="/static/style_base.css">
+</head>
+
+<header class="entete-fixe">
+
+    <a href="/profil"><img src="/media/users/{{ user.first_name }}.png" alt="Photo de profil" class="profile"></a>
+    <img src="/media/logo.png" alt="Logo de votre zoo" class="logo-zoo">
+    
+    <div class="message-bienvenue">
+        Bonjour {{ user.first_name}} ! |
+        <a href="{% url 'logout' %}">Déconnexion</a> |
+    </div>
+
+    <div class="Soigneur">
+                <button onclick='location.href="/soigneurs"'>Soigneurs</button>
+    </div>
+</header>
+
+<body background="/media/tortue.jpg">
+    <div class="info-soigneur">
+        <h2 style="text-align:center; color:#68F92F;">{{ soigneur.Prenom }} {{ soigneur.Nom }}</h2>
+        <center>    <img src="/media/soigneurs/{{soigneur.id}}.png" alt="soigneur-photo" "> </center>
+        <p style="text-align:center; color:white;">Spécialisation : {{soigneur.Specialisation}}</p>
+        <p style="text-align:center; color:white;">Âge : {{soigneur.Age}}</p>
+    </div>
+
+</body>
+</html>
